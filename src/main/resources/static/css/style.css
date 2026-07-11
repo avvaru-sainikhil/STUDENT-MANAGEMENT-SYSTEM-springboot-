@@ -1,0 +1,343 @@
+:root {
+    --color-bg: #FAF6EF;
+    --color-surface: #FFFFFF;
+    --color-surface-alt: #F3EAD9;
+    --color-border: #E3D6C0;
+    --color-text: #3B2A1E;
+    --color-text-muted: #8A7660;
+    --color-primary: #6B4226;
+    --color-primary-hover: #4E2F1A;
+    --color-accent: #B08968;
+    --color-danger: #A6432D;
+    --color-danger-hover: #8B3623;
+    --color-success: #5F7247;
+    --color-success-hover: #4B5A38;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(59, 42, 30, 0.08), 0 1px 2px rgba(59, 42, 30, 0.06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--color-bg);
+    font-family: 'Inter', sans-serif;
+    color: var(--color-text);
+    min-height: 100vh;
+}
+
+h1, h2, h3 {
+    font-family: 'Lora', serif;
+    color: var(--color-text);
+}
+
+/* ---------- Login ---------- */
+
+body:has(.login-container) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-container {
+    background: var(--color-surface);
+    padding: 44px 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    width: 360px;
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-primary);
+}
+
+.login-container h1 {
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-muted);
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    background: var(--color-bg);
+    color: var(--color-text);
+    transition: border-color 0.15s ease;
+}
+
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background: var(--color-surface);
+}
+
+button {
+    width: 100%;
+    padding: 11px;
+    background: var(--color-primary);
+    color: #FFF9F0;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background 0.15s ease;
+}
+
+button:hover {
+    background: var(--color-primary-hover);
+}
+
+.error {
+    color: var(--color-danger);
+    font-size: 13px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* ---------- Topbar ---------- */
+
+.topbar {
+    background: var(--color-surface);
+    padding: 18px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.topbar h2 {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.topbar > div {
+    display: flex;
+    gap: 10px;
+}
+
+.topbar button {
+    width: auto;
+    padding: 9px 18px;
+    margin: 0;
+}
+
+.topbar button[onclick^="openChangePasswordModal"] {
+    background: var(--color-accent);
+    color: #FFFFFF;
+    border: 1px solid var(--color-accent);
+}
+
+.topbar button[onclick^="openChangePasswordModal"]:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.topbar button[onclick^="logout"] {
+    background: var(--color-danger);
+    color: #FFFFFF;
+    border: 1px solid var(--color-danger);
+}
+
+.topbar button[onclick^="logout"]:hover {
+    background: var(--color-danger-hover);
+}
+
+/* ---------- Container / Filters ---------- */
+
+.container {
+    padding: 32px;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.filters input, .filters select {
+    padding: 9px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+.filters input:focus, .filters select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.filters button {
+    width: auto;
+    margin: 0;
+    padding: 9px 18px;
+}
+
+.filters button[onclick^="clearFilters"] {
+    background: var(--color-surface-alt);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+
+.filters button[onclick^="clearFilters"]:hover {
+    background: var(--color-border);
+}
+
+/* ---------- Table ---------- */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+}
+
+th, td {
+    padding: 13px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 13px;
+}
+
+th {
+    background: var(--color-surface-alt);
+    font-weight: 600;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+}
+
+tbody tr:hover {
+    background: #FBF7EF;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+td button {
+    width: auto;
+    margin: 0 6px 0 0;
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.btn-edit {
+    background: var(--color-success);
+}
+
+.btn-edit:hover {
+    background: var(--color-success-hover);
+}
+
+.btn-delete {
+    background: var(--color-danger);
+}
+
+.btn-delete:hover {
+    background: var(--color-danger-hover);
+}
+
+.btn-add {
+    width: auto;
+    margin-bottom: 18px;
+    padding: 11px 22px;
+}
+
+/* ---------- Modal ---------- */
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(59, 42, 30, 0.35);
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--color-surface);
+    padding: 28px;
+    border-radius: var(--radius);
+    width: 420px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 8px 24px rgba(59, 42, 30, 0.18);
+    border-top: 3px solid var(--color-primary);
+}
+
+.modal-content h3 {
+    margin-bottom: 18px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* ---------- Details Card (Student view) ---------- */
+
+.details-card {
+    background: var(--color-surface);
+    padding: 32px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-primary);
+}
+
+.details-card img {
+    border: 3px solid var(--color-surface-alt);
+}
+
+.details-card p {
+    margin-bottom: 13px;
+    font-size: 14px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--color-surface-alt);
+}
+
+.details-card p:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.details-card strong {
+    display: inline-block;
+    width: 170px;
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
