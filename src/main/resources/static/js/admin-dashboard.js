@@ -72,6 +72,36 @@ function clearFilters() {
     loadStudents();
 }
 
+async function uploadPhotoIfSelected() {
+    const fileInput = document.getElementById("profilePhotoFile");
+    const uploadStatus = document.getElementById("uploadStatus");
+
+    if (!fileInput.files || fileInput.files.length === 0) {
+        return document.getElementById("profilePhotoUrl").value;
+    }
+
+    const file = fileInput.files[0];
+    const formData = new FormData();
+    formData.append("file", file);
+
+    uploadStatus.textContent = "Uploading...";
+
+    const response = await fetch("/api/admin/students/upload-photo", {
+        method: "POST",
+        credentials: "include",
+        body: formData
+    });
+
+    if (!response.ok) {
+        uploadStatus.textContent = "Upload failed";
+        throw new Error("Photo upload failed");
+    }
+
+    const data = await response.json();
+    uploadStatus.textContent = "Uploaded";
+    return data.url;
+}
+
 function openAddModal() {
     editingId = null;
     document.getElementById("modalTitle").textContent = "Add Student";
@@ -80,6 +110,8 @@ function openAddModal() {
     document.getElementById("passwordGroup").style.display = "block";
     document.getElementById("password").required = true;
     document.getElementById("formError").textContent = "";
+    document.getElementById("photoPreview").style.display = "none";
+    document.getElementById("uploadStatus").textContent = "";
     document.getElementById("studentModal").classList.add("active");
 }
 
@@ -98,6 +130,9 @@ function openEditModal(student) {
     document.getElementById("backlogs").value = student.backlogs;
     document.getElementById("attendancePercentage").value = student.attendancePercentage;
     document.getElementById("profilePhotoUrl").value = student.profilePhotoUrl || "";
+    document.getElementById("photoPreview").src = student.profilePhotoUrl || "";
+    document.getElementById("photoPreview").style.display = student.profilePhotoUrl ? "block" : "none";
+    document.getElementById("uploadStatus").textContent = "";
     document.getElementById("passwordGroup").style.display = "none";
     document.getElementById("password").required = false;
     document.getElementById("formError").textContent = "";
@@ -113,6 +148,14 @@ document.getElementById("studentForm").addEventListener("submit", async (e) => {
     const formError = document.getElementById("formError");
     formError.textContent = "";
 
+    let photoUrl;
+    try {
+        photoUrl = await uploadPhotoIfSelected();
+    } catch (err) {
+        formError.textContent = "Photo upload failed, please try again";
+        return;
+    }
+
     const payload = {
         rollNumber: document.getElementById("rollNumber").value,
         name: document.getElementById("name").value,
@@ -123,7 +166,7 @@ document.getElementById("studentForm").addEventListener("submit", async (e) => {
         branch: document.getElementById("branch").value,
         backlogs: parseInt(document.getElementById("backlogs").value),
         attendancePercentage: parseFloat(document.getElementById("attendancePercentage").value),
-        profilePhotoUrl: document.getElementById("profilePhotoUrl").value,
+        profilePhotoUrl: photoUrl,
         password: document.getElementById("password").value
     };
 
